@@ -6,8 +6,7 @@
       "image": "images/intercom.png",
       "prix": 98,
       "lien": "https://fr.aliexpress.com/item/1005005055614644.html",
-      "details": "Intercom Bluetooth avec caméra intégrée",
-      "dejaPris": true
+      "details": "Intercom Bluetooth avec caméra intégrée"
     },
     {
       "id": "manteau-jules-sherpa",
@@ -35,12 +34,19 @@
       "lien": "https://www.amazon.fr/Soucoupes-Fondantes-Acidul%C3%A9es-Brabo-France/dp/B0DC6DRJ4W/ref=sr_1_1?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2H1QXIS6XXDKF&dib=eyJ2IjoiMSJ9.IxjkSHEJrNRG81twrQTx47u3qYpN7SP-KBfpaj5SU1Fvd8oBW6ibCzFgcYhne4RXcP74Zrg2z_Ym7709LSv_U5BRRT4VsQSSqOgLEwO7bIAKNF5qdSK4UlJ52FMWs64xI9BktgBby2Yn69SL6kX6Hl00IWbjDM3YH7IBXr9CzIxy80eGnO4xzb-CVpdxKpvHgmc4Ko-Syetw9G6VOp7GqF4GyyM2UY8LNbFvFDuW1hUz-h92jEmwa99kV7Okq6TMm0F0Q0C1d5A9RlXv2rMiF0msd5b8Ni6LfV3pEylQMNc.llMqWBkWVfKUdnkyiRXlwVlNnOfcDUXTcXetI_U2-bs&dib_tag=se&keywords=bonbons+soucoupe&qid=1797279804&rdc=1&sprefix=bonbons+soucoupes%2Caps%2C101&sr=8-1",
       "details": "Un maximum de régalade",
       "prix": 26.54
+    },
+    {
+      "id": "cagoule",
+      "titre": "Cagoule Moto Decathlon",
+      "image": "images/cagoule.png",
+      "lien": "https://www.decathlon.fr/p/cagoule-de-velo-500-noire/120483/c1m8369774",
+      "details": "Fous ta cagoule",
+      "prix": 14.99
     }
   ],
 
   "enReflexion": [
     "Boots de snowboard",
-    "Cagoule moto",
-    "Support téléphone Quad Lock"
+    "Coque téléphone Quad Lock"
   ]
 }
