@@ -50,6 +50,14 @@
       "lien": "https://www.fnac.com/LEGO-Technic-42238-La-moto-Ducati-Desmo450-MX-Factory/a22703187/w-4",
       "details": ["Pour m'amuser", "Pour décorer ma chambre"],
       "prix": 49.99
+    },
+    {
+      "id": "sac",
+      "titre": "Sac à dos Borealis Classic",
+      "image": "images/sac.png",
+      "prix": 102.89,
+      "lien": "https://www.snowleader.com/borealis-classic-tnf-navy-tin-grey-THEN06101.html",
+      "details": ["Marque : The North Face", "Couleur : TNF Navy Tin Grey", "Prix total avec livraison"]
     }
   ],
 
