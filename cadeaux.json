@@ -42,6 +42,14 @@
       "lien": "https://www.decathlon.fr/p/cagoule-de-velo-500-noire/120483/c1m8369774",
       "details": "Fous ta cagoule",
       "prix": 14.99
+    },
+    {
+      "id": "lego-moto",
+      "titre": "Lego Moto",
+      "image": "images/lego-moto.png",
+      "lien": "https://www.fnac.com/LEGO-Technic-42238-La-moto-Ducati-Desmo450-MX-Factory/a22703187/w-4",
+      "details": ["Pour m'amuser", "Pour décorer ma chambre"],
+      "prix": 49.99
     }
   ],
 
