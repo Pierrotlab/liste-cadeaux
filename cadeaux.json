@@ -1,0 +1,38 @@
+{
+  "cadeaux": [
+    {
+      "id": "intercom-freedconn-r1-pro",
+      "titre": "Intercom moto Freedconn R1 Pro",
+      "image": "images/intercom.png",
+      "prix": 98,
+      "lien": "https://fr.aliexpress.com/item/1005005055614644.html",
+      "details": "Intercom Bluetooth avec caméra intégrée",
+      "dejaPris": true
+    },
+    {
+      "id": "manteau-jules-sherpa",
+      "titre": "Blouson à capuche doublé sherpa",
+      "image": "images/manteau.png",
+      "prix": 89.99,
+      "lien": "https://www.jules.com/fr-fr/p/100760511846.html",
+      "details": ["Marque : Jules", "Couleur : bleu foncé", "Taille : S"]
+    },
+    {
+      "id": "parfum-adopt-oh-mon-capitaine",
+      "titre": "Parfum Adopt « Oh! Mon Capitaine »",
+      "image": "images/parfum.png",
+      "lien": "https://www.adopt.com/fr/oh-mon-capitaine-eau-de-parfum-8883701429822026-fr.html",
+      "details": "Eau de parfum pour homme",
+      "variantes": [
+        { "nom": "30 mL", "prix": 11.95 },
+        { "nom": "100 mL", "prix": 29.95 }
+      ]
+    }
+  ],
+
+  "enReflexion": [
+    "Boots de snowboard",
+    "Cagoule moto",
+    "Support téléphone Quad Lock"
+  ]
+}

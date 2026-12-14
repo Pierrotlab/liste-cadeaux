@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La liste d'envies</title>
+  <meta name="description" content="Ma liste de cadeaux pour Noël et mon anniversaire : choisis, réserve, chut !">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>
+    Mode démo : Firebase n'est pas encore configuré, les réservations restent dans ce navigateur.
+  </div>
+
+  <header class="hero">
+    <div class="hero__deco" aria-hidden="true">
+      <span class="shape shape--star">✦</span>
+      <span class="shape shape--circle"></span>
+      <span class="shape shape--squiggle">
+        <svg viewBox="0 0 120 30"><path d="M2 15 Q 17 0, 32 15 T 62 15 T 92 15 T 122 15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="shape shape--ring"></span>
+      <span class="shape shape--star2">✦</span>
+    </div>
+
+    <div class="hero__inner">
+      <p class="hero__kicker">Noël &amp; anniversaire</p>
+      <h1 class="hero__title">Les envies<br>de <span class="hl" id="prenom">…</span></h1>
+      <p class="hero__lead">Choisis un cadeau, réserve-le avec ton code secret, et c'est tout. Personne ne saura que c'est toi.</p>
+      <div class="countdowns" id="countdowns"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="steps" aria-label="Comment ça marche">
+      <div class="step"><span class="step__num">1</span><p><strong>Choisis</strong> une idée qui te plaît</p></div>
+      <div class="step"><span class="step__num">2</span><p><strong>Réserve-la</strong> avec un code secret</p></div>
+      <div class="step"><span class="step__num">3</span><p><strong>Chut !</strong> Le cadeau s'affiche juste « Réservé »</p></div>
+    </section>
+
+    <section class="gifts">
+      <div class="gifts__head">
+        <h2>Les idées</h2>
+        <p class="gifts__count" id="count"></p>
+      </div>
+      <div class="grid" id="grid">
+        <p class="loading">Chargement des idées…</p>
+      </div>
+    </section>
+
+    <section class="thinking" id="thinking" hidden>
+      <h2>En réflexion…</h2>
+      <p class="thinking__lead">Des idées pas encore arrêtées. Pas encore réservables, mais ça donne une piste !</p>
+      <ul class="chips" id="thinking-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Fait avec <span class="heart">💙</span> · la liste s'enrichit au fil des idées</p>
+  </footer>
+
+  <!-- Fenêtre : réserver -->
+  <dialog class="modal" id="dlg-reserve">
+    <form method="dialog" class="modal__box" id="form-reserve">
+      <p class="modal__emoji">🎁</p>
+      <h3 class="modal__title">Tu offres <span id="reserve-name"></span> ?</h3>
+      <label class="field">
+        <span>Choisis un code secret</span>
+        <input type="text" id="reserve-code" minlength="4" maxlength="20" required autocomplete="off" placeholder="ex : sapin42">
+      </label>
+      <p class="modal__hint">Garde ce code : il te servira à annuler si tu changes d'avis (4 caractères minimum).</p>
+      <p class="modal__error" id="reserve-error" hidden></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close>Retour</button>
+        <button type="submit" class="btn btn--primary">Je réserve</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Fenêtre : annuler -->
+  <dialog class="modal" id="dlg-cancel">
+    <form method="dialog" class="modal__box" id="form-cancel">
+      <p class="modal__emoji">↩️</p>
+      <h3 class="modal__title">Annuler la réservation de <span id="cancel-name"></span> ?</h3>
+      <label class="field">
+        <span>Ton code secret</span>
+        <input type="text" id="cancel-code" minlength="4" maxlength="20" required autocomplete="off">
+      </label>
+      <p class="modal__error" id="cancel-error" hidden></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close>Retour</button>
+        <button type="submit" class="btn btn--coral">Annuler la réservation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

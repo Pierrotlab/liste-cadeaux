@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Règles de sécurité Firestore pour la liste de cadeaux.
+// À copier-coller dans Firebase > Firestore Database > Règles.
+//
+// - "reservations/{id}" : public, contient seulement { reserved: true/false }
+// - "codes/{id}"        : secret (illisible), contient le code d'annulation
+// Personne ne peut lire les codes ; pour annuler, il faut donner le bon code.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function resPath(id)  { return /databases/$(database)/documents/reservations/$(id); }
+    function codePath(id) { return /databases/$(database)/documents/codes/$(id); }
+    function isReserved(id) {
+      return exists(resPath(id)) && get(resPath(id)).data.reserved == true;
+    }
+
+    match /reservations/{id} {
+      allow read: if true;
+
+      // Réserver : seulement si le cadeau est libre, et en enregistrant un code en même temps
+      allow create, update: if id.size() < 100
+        && !isReserved(id)
+        && request.resource.data.keys().hasOnly(['reserved', 'at'])
+        && request.resource.data.reserved == true
+        && request.resource.data.at == request.time
+        && existsAfter(codePath(id));
+
+      // Annuler : seulement avec le bon code
+      allow update: if isReserved(id)
+        && request.resource.data.keys().hasOnly(['reserved', 'code'])
+        && request.resource.data.reserved == false
+        && request.resource.data.code == get(codePath(id)).data.code;
+    }
+
+    match /codes/{id} {
+      allow read: if false;
+      allow create, update: if !isReserved(id)
+        && request.resource.data.keys().hasOnly(['code'])
+        && request.resource.data.code is string
+        && request.resource.data.code.size() >= 4
+        && request.resource.data.code.size() <= 20
+        && getAfter(resPath(id)).data.reserved == true;
+    }
+  }
+}
