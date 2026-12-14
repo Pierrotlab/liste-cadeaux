@@ -58,6 +58,14 @@
       "prix": 102.89,
       "lien": "https://www.snowleader.com/borealis-classic-tnf-navy-tin-grey-THEN06101.html",
       "details": ["Marque : The North Face", "Couleur : TNF Navy Tin Grey", "Prix total avec livraison"]
+    },
+    {
+      "id": "jean",
+      "titre": "Jean Bershka Baggy Fit",
+      "image": "images/jean.png",
+      "prix": 35.99,
+      "lien": "https://www.bershka.com/fr/jeans-baggy-fit-c0p252964622.html?colorId=800",
+      "details": ["Marque : Bershka", "Couleur : Noir", "Taille : 34 Regular"]
     }
   ],
 
